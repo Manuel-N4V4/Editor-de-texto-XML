@@ -2,33 +2,36 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+using System.Windows.Forms.Design;
 using System.Xml.Linq;
 
 namespace _2026_02_18_EditorTexto
 {
     public partial class Form1 : Form
     {
+        
         string ruta;
         bool abierto = false;
 
         public Form1()
         {
             InitializeComponent();
+            MessageBox.Show("Nombre: Juan Manuel Vielma Navarro","Alumno");
         }
 
-        private void archivoToolStripMenuItem_Click(object sender, EventArgs e) 
+        private void archivoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-        
+
         }
 
         private void guardarToolStripMenuItem_Click(object sender, EventArgs e)
         {
-        
+
         }
 
         private void toolStripStatusLabel1_Click(object sender, EventArgs e)
         {
-        
+
         }
 
         private void nuevoToolStripMenuItem_Click(object sender, EventArgs e)
@@ -43,28 +46,22 @@ namespace _2026_02_18_EditorTexto
 
             if (ofdFont.ShowDialog() == DialogResult.OK)
             {
-                string dir = ofdFont.FileName;
-                rtForm.Text = File.ReadAllText(dir);
+                rtForm.Text = File.ReadAllText(ofdFont.FileName);
 
-                string cadenaXML = Path.ChangeExtension(dir, ".xml");
+                string cadenaXML = Path.ChangeExtension(ofdFont.FileName, ".xml");
 
                 if (File.Exists(cadenaXML))
                 {
                     XDocument doc = XDocument.Load(cadenaXML);
-
-                    string fString = doc.Root.Element("Fuente").Value;
-                    string cString = doc.Root.Element("Color").Value;
+                    string fuente = doc.Root.Element("Fuente").Value;
+                    string color = doc.Root.Element("Color").Value;
 
                     FontConverter fc = new FontConverter();
-                    rtForm.Font = (Font)fc.ConvertFromString(fString);
-
-                    rtForm.ForeColor = ColorTranslator.FromHtml(cString);
+                    rtForm.Font = (Font)fc.ConvertFromString(fuente);
+                    rtForm.ForeColor = ColorTranslator.FromHtml(color);
                 }
             }
         }
-
-
-
         private void guardarComoToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Guardar();
@@ -72,44 +69,44 @@ namespace _2026_02_18_EditorTexto
 
         public void Guardar()
         {
-            sfdForm.Filter = "Archivos de texto|*.txt";
+            sfdForm.Filter = "Archivo de texto|*.txt";
+
             if (sfdForm.ShowDialog() == DialogResult.OK)
             {
-                ruta = sfdForm.FileName;
-                string rutaXml = Path.ChangeExtension(ruta, ".xml");
+                File.WriteAllText(sfdForm.FileName, rtForm.Text);
 
-                File.WriteAllText(ruta, rtForm.Text);
+                string cadenaXML = Path.ChangeExtension(sfdForm.FileName, ".xml");
 
                 FontConverter fc = new FontConverter();
-                string fuenteTexto = fc.ConvertToString(rtForm.Font);
+                string fuente = fc.ConvertToString(rtForm.Font);
+                string color = ColorTranslator.ToHtml(rtForm.ForeColor);
 
-                string colorTexto = ColorTranslator.ToHtml(rtForm.ForeColor);
-
-                XElement xml = new XElement("Config",
-                    new XElement("Fuente", fuenteTexto),
-                    new XElement("Color", colorTexto)
-                );
-                xml.Save(rutaXml);
-
-                MessageBox.Show("Guardado con éxito");
+                XElement xe = new XElement("Config", new XElement("Fuente", fuente), new XElement("Color", color));
+                xe.Save(cadenaXML);
             }
         }
 
+
         private void fuenteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (fntForm.ShowDialog() == DialogResult.OK) 
+            if (fntForm.ShowDialog() == DialogResult.OK)
                 rtForm.Font = fntForm.Font;
         }
 
         private void colorToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (clrForm.ShowDialog() == DialogResult.OK) 
+            if (clrForm.ShowDialog() == DialogResult.OK)
                 rtForm.ForeColor = clrForm.Color;
         }
 
         private void salirToolStripMenuItem_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            rtForm.Clear();
         }
     }
 }

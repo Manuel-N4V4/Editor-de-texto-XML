@@ -45,6 +45,7 @@
             fntForm = new FontDialog();
             clrForm = new ColorDialog();
             ofdFont = new OpenFileDialog();
+            btnLimpiar = new Button();
             mnStrip.SuspendLayout();
             stsStrip.SuspendLayout();
             SuspendLayout();
@@ -135,7 +136,7 @@
             // 
             stsStrip.ImageScalingSize = new Size(20, 20);
             stsStrip.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1 });
-            stsStrip.Location = new Point(0, 337);
+            stsStrip.Location = new Point(0, 376);
             stsStrip.Name = "stsStrip";
             stsStrip.Size = new Size(565, 26);
             stsStrip.TabIndex = 2;
@@ -152,11 +153,22 @@
             // 
             ofdFont.FileName = "openFileDialog2";
             // 
+            // btnLimpiar
+            // 
+            btnLimpiar.Location = new Point(459, 331);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(94, 29);
+            btnLimpiar.TabIndex = 3;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnLimpiar_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(565, 363);
+            ClientSize = new Size(565, 402);
+            Controls.Add(btnLimpiar);
             Controls.Add(stsStrip);
             Controls.Add(rtForm);
             Controls.Add(mnStrip);
@@ -191,5 +203,6 @@
         private ToolStripMenuItem colorToolStripMenuItem;
         private ToolStripStatusLabel toolStripStatusLabel1;
         private OpenFileDialog ofdFont;
+        private Button btnLimpiar;
     }
 }
